@@ -1,0 +1,1406 @@
+/* --- RESET & ROOT --- */
+body {
+    /* Gunakan gambar background Anda */
+    background-image: url('/website_praktekan/images/background.png') !important;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Penting agar posisi background dikontrol JS */
+    background-position: center 0px; 
+    transition: background-position 0.1s ease-out; /* Agar gerakan bg lebih halus */
+    background: transparent;
+}  
+.page {
+    background-color: transparent !important;
+}
+
+:root {
+    --primary-color: #70A4BA;
+    --secondary-bg: #DBF3FF;
+    --dark-overlay: rgba(0, 0, 0, 0.6);
+}
+@font-face {
+    font-family: 'MiSansLatin';
+    src: url('/website_praktekan/font/MiSansLatin-Bold.ttf') format('truetype');
+    font-weight: bold; 
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Kunci utama agar snap bekerja: html/body tidak boleh scroll, container yang scroll */
+html, body {
+    height: 100%;
+    overflow: hidden; 
+    font-family: 'MiSansLatin';
+    background-color: #DBF3FF;
+}
+
+/* --- NAVBAR DESAIN ASLI --- */
+.header-wrapper {
+    position: fixed;
+    top: 11px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 1500px;
+    background-color: #486E7E;
+    border-radius: 50px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    padding: 8px 25px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-area { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+}
+.logo { 
+    width: 35px; 
+    height: 35px; 
+    border-radius: 50%; 
+}
+.brand-name { 
+    font-size: 0.85em; 
+    font-weight: bold; 
+    color: white; 
+    line-height: 1.2; 
+}
+
+.navbar {
+    display: flex;
+    gap: 5px;
+    position: relative;
+}
+
+.nav-indicator {
+    position: absolute;
+    background-color: #ffffff;
+    border-radius: 30px;
+    z-index: 1;
+    top: 0;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Keadaan Normal */
+.nav-link {
+    display: inline-block;
+    transition: transform 0.3s ease, color 0.3s ease, font-weight 0.3s ease;
+    position: relative;
+    z-index: 2;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.8); /* Warna teks agak pudar saat tidak aktif */
+    padding: 10px 25px;
+    font-size: 13px;
+    margin-right: -13px;
+}
+
+/* Efek Zoom saat Hover DAN saat Active */
+.nav-link:hover, 
+.nav-link.active {
+    transform: scale(1.15); /* Sedikit lebih besar agar terlihat jelas */
+    color: #ffffff;         /* Warna teks jadi putih terang */
+    font-weight: bold;      /* Membuat teks lebih tebal saat aktif/hover */
+}
+
+/* Opsional: Berikan sedikit efek "glow" pada teks yang aktif */
+.nav-link.active {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.nav-link.active { color: #486E7E; }
+
+/* --- SNAP CONTAINER (Jantung Sistem) --- */
+.snap-container {
+    height: 100vh;
+    overflow-y: hidden;
+    scroll-snap-type: y mandatory; /* Membuat efek magnet vertikal */
+    scroll-behavior: smooth;
+}
+
+.page {
+    width: 100%;
+    min-height: 100vh; /* Agar konten panjang tetap bisa discroll */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    scroll-snap-align: start; /* Berhenti di awal section */
+    scroll-snap-stop: always;
+}
+
+/* Container terluar (Background Biru Muda) */
+/* 1. Berikan warna pada bingkai luar */
+.hero-wrapper {
+    background-color: #DBF3FF; /* Gunakan !important jika warna tetap putih */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+}
+
+/* 2. Atur ukuran kotak besar */
+.hero-card {
+    width: 98%; /* Lebar kotak di dalam bingkai */
+    height: 850px; /* Tinggi kotak */
+    background-image: url('images/doktergigi.png'); /* Pastikan folder images ada di folder yang sama dengan style */
+    background-size: cover;
+    background-position: center;
+    border-radius: 30px; 
+    overflow: hidden; 
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-top: 60px;
+}
+
+/* 3. Overlay agar teks terbaca */
+.hero-content {
+    background-color: rgba(0, 0, 0, 0.4); 
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 5%; /* Jarak teks dari kiri */
+    color: white;
+}
+
+/* --- KONTEN HERO (Revisi Rata Kiri) --- */
+.hero-content {
+    background-color: rgba(0, 0, 0, 0.7);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    
+    /* UBAH DARI CENTER KE FLEX-START */
+    align-items: flex-start; 
+    text-align: left;        
+    
+    /* Sesuaikan padding agar tidak terlalu mepet ke pinggir layar kiri */
+    padding-left: 5%; 
+    color: white;
+}
+
+/* --- MENGATUR GARIS DI BAWAH JUDUL --- */
+.title-main {
+    font-size: 3em;
+    margin-bottom: 20px;
+    display: inline-block;
+    position: relative;
+    border-bottom: none; 
+}
+
+.title-main::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    
+    /* UBAH KE 0 AGAR MULAI DARI KIRI TEKS */
+    left: 0; 
+    transform: none; /* Hapus transform translateX agar tidak bergeser ke tengah */
+    
+    /* PANJANG GARIS (Silakan atur sesuai keinginan) */
+    width: 550px; 
+    height: 5px;
+    background-color: white;
+}
+/* --- NAMA DOKTER --- */
+.title-name {
+    font-size: 25px;      /* Ukuran tulisan nama dokter */
+    font-weight: normal;     /* Tidak se-tebal judul utama */
+    margin-top: 1px;       /* Jarak agar tidak menempel dengan garis di atasnya */
+    color: #ffffff;         /* Warna putih */
+    display: block;          /* Memastikan nama dokter turun ke baris baru */
+    opacity: 0.9;            /* Sedikit transparan agar judul utama lebih menonjol (opsional) */
+}
+
+/* --- LOKASI (Opsional, jika ingin diatur juga) --- */
+.location {
+    font-size: 20px;
+    margin-top: 30px;
+    max-width: 500px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+    
+}
+/* --- TOMBOL GOOGLE MAPS --- */
+.map-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center; /* Tambahkan ini agar logo tepat di tengah */
+    background: white;
+    
+    /* KUNCI LINGKARAN: Lebar dan Tinggi harus SAMA */
+    width: 40px;            
+    height: 40px;           
+    padding: 0;              /* Hapus padding agar tidak lonjong (oval) */
+    border-radius: 50%;      /* Pakai 50% untuk lingkaran sempurna */
+    
+    margin-top: 15px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    
+    /* Smooth Zoom Animation */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    will-change: transform;
+}
+
+.map-link:hover {
+    transform: scale(1.15); /* Efek zoom saat disentuh kursor */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.map-icon {
+    width: 20px;             /* Sesuaikan ukuran logo di dalam lingkaran */
+    height: auto;
+    margin-right: 0;         /* Pastikan margin-right dihapus (0) */
+}
+
+/* Efek saat tombol diklik (Feedback visual) */
+.map-link:active {
+    transform: scale(0.98); /* Sedikit mengecil saat ditekan */
+}
+/* Container Utama Halaman 2 */
+#page-2 {
+    background-color: #D1E9F6; /* Warna biru muda sesuai gambar */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 20px 20px 20px;
+    padding-top: 60px;
+}
+
+.experience-container {
+    width: 100%;
+    max-width: 1500px;
+}
+
+.instruction-text {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+/* Wrapper untuk menempatkan panah di samping grid */
+.grid-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Style Kotak Putih */
+.exp-card {
+    background-color: white;
+    border-radius: 50px; /* Sudut melengkung halus */
+    height: 300px;        /* Sesuaikan tinggi kotak */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;              /* KUNCI 4: Kartu harus memenuhi kolom grid-nya */
+    max-width: none;          /* Hapus jika sebelumnya ada max-width: 300px dsb */
+    border-radius: 20px;
+    border: 2px solid #486E7E;
+}
+
+.exp-card span {
+    color: #333;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* Hover Effect Zoom Smooth */
+.exp-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+/* Container (Jendela geser) */
+/* --- SLIDER SYSTEM REVISION --- */
+
+/* 1. Jendela Utama */
+/* --- SLIDER SYSTEM FINAL --- */
+
+.slider-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    border-radius: 25px;
+    
+    /* Tambahkan ini jika bayangan kartu (box-shadow) terpotong */
+    padding: 5px 0; 
+}
+
+.slider-track {
+    display: flex;             /* Berjejer ke samping */
+    flex-wrap: nowrap;         /* Melarang slide turun ke bawah */
+    transition: transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1); 
+    width: 100%;
+}
+
+/* Container Utama yang memotong pandangan (Window) */
+#experienceSlider {
+    width: 100%;
+    overflow: hidden; 
+    position: relative;
+}
+
+/* Jalur panjang yang berisi dua grid (Halaman 1 & 2) */
+#experienceSlider .slider-track {
+    display: flex;
+    width: 200%;
+    /* Gunakan durasi yang sama dengan JS agar sinkron */
+    transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+    
+    /* Tambahan agar render lebih smooth di Chrome/Edge */
+    will-change: transform;
+}
+
+/* Satu halaman grid (Isi 6 kotak) */
+.experience-grid {
+    flex: 0 0 50%; /* 50% dari track yang 200% = 100% lebar layar */
+    width: 50%; 
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 30px; 
+    padding: 20px 15px;
+    box-sizing: border-box;
+}
+
+/* Tombol Navigasi */
+.nav-arrow {
+    z-index: 10;
+    background: none;
+    border: none;
+    font-size: 50px;
+    color: #486E7E;
+    cursor: pointer;
+    padding: 10px;
+    transition: transform 0.2s;
+}
+
+.nav-arrow:hover {
+    color: #7BA8BD;
+    transform: scale(1.2);
+}
+/* --- MODAL HERO TRANSITION (iOS STYLE) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0); /* Mulai dari transparan */
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    z-index: 9998;
+    visibility: hidden;
+    /* Transisi blur & background agar sinkron dengan zoom kartu */
+    transition: background 0.6s ease, backdrop-filter 0.6s ease, visibility 0.6s;
+}
+
+.modal-overlay.active {
+    visibility: visible;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.modal-content {
+    background: white;
+    position: fixed; 
+    border-radius: 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    overflow: hidden;
+    z-index: 10000;
+    pointer-events: none;
+    
+    /* Transition tetap dipertahankan untuk semua properti */
+    /* Pastikan ada 'opacity' di sini untuk efek fade out */
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0; /* Kondisi default */
+}
+
+.modal-overlay.active .modal-content {
+    pointer-events: auto;
+    opacity: 1; /* Saat aktif, terlihat */
+}
+
+.modal-body {
+    padding: 40px 30px;
+    transition: opacity 0.3s ease; /* Fade out teks lebih cepat saat tutup */
+}
+
+.modal-overlay.active .modal-body {
+    opacity: 1;
+}
+
+/* Hilangkan scrollbar saat modal aktif */
+body.modal-active {
+    overflow: hidden;
+}
+/* Container Utama Halaman 3 */
+#page-3 {
+    background-color: #e0f2fe; /* Warna biru sesuai referensi */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0; /* Menambah padding atas bawah halaman agar lebih lega */
+}
+
+.tips-container {
+    max-width: 1400px;
+    width: 95%;
+}
+
+/* --- REVISI DI SINI: Memberi jarak antar baris/topik --- */
+.tips-section {
+    margin-bottom: 80px; /* Jarak antara baris atas dan baris bawah */
+}
+
+.tips-section:last-child {
+    margin-bottom: -70px; /* Menghapus margin pada baris terakhir agar simetris */
+}
+/* ------------------------------------------------------ */
+
+.tips-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 20px; /* Sedikit ditambah agar tidak mepet ke gambar */
+    color: #334155;
+}
+
+/* style2.css */
+/* Update di style2.css */
+.modal-pengalaman.modal-overlay #modalImage {
+    width: 100% !important;
+    /* Rasio 16:9 akan menghitung tinggi otomatis (800 * 9 / 16 = 450px) */
+    aspect-ratio: 16 / 9 !important; 
+    
+    /* PENTING: Jangan biarkan ada height dalam px di sini */
+    height: auto !important; 
+    
+    /* Gunakan contain agar benar-benar tidak terpotong */
+    object-fit: contain !important; 
+    
+    background-color: #000; 
+    display: block;
+    flex-shrink: 0;
+}
+
+.modal-pengalaman.modal-overlay .modal-content {
+    max-width: 800px; /* Harus sinkron dengan JS */
+    display: flex;
+    flex-direction: column;
+    padding-top: 0 !important;
+    overflow: hidden;
+}
+/* --- KHUSUS POP UP HALAMAN 3 (TIPS) --- */
+/* Pastikan di HTML modal tips Anda menggunakan id="modalTips" */
+#modalTips .modal-content {
+    max-width: 500px;    /* Lebih kecil dan ramping untuk teks */
+    width: 90%;          /* Agar tetap bagus di HP */
+    height: auto;
+    padding-top: 20px !important; /* Beri jarak atas karena tidak ada gambar penuh */
+}
+
+#modalTips .modal-body {
+    padding: 30px;       /* Jarak teks ke pinggir kotak */
+    text-align: center;  /* Opsional: teks tips biasanya bagus di tengah */
+}
+
+/* Tambahkan padding pada teks agar tidak mepet ke gambar */
+#modalDescription, #modalTitle {
+    padding: 0 20px;
+}
+
+/* Memastikan tombol close tetap di atas gambar */
+.modal-pengalaman .close-circle {
+    z-index: 999;
+    background: rgba(255, 255, 255, 0.7); /* Agar tombol terlihat di atas gambar */
+    border-radius: 50%;
+}
+
+.modal-pengalaman .modal-body {
+    padding-top: 20px;        /* Memberi jarak teks dari gambar */
+}
+
+#page-3 {
+    background-color: #e0f2fe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 0; /* Memberi ruang di atas dan bawah halaman */
+}
+
+.tips-container {
+    max-width: 1400px; /* Diperlebar agar 4 kartu tetap berukuran besar */
+    width: 95%;
+    margin: 0 auto;
+}
+
+/* MEMBERI JARAK ANTARA BARIS ATAS DAN BAWAH */
+.tips-section {
+    margin-bottom: 20px; /* Jarak antara 'Cara Menyikat' dan 'Gigi Berlubang' */
+}
+
+.tips-section:last-child {
+    margin-bottom: -40px;
+}
+
+.tips-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: -20px;
+    color: #334155;
+}
+
+.tips-header h2 {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* MEKANISME SLIDER & SCROLL SNAP */
+.slider-wrapper {
+    display: flex;
+    align-items: center; /* Membuat panah sejajar vertikal dengan tengah kartu */
+    justify-content: center;
+    gap: 10px; /* Jarak antara panah dengan grid kartu */
+    width: 100%;
+    max-width: 1450px; /* Sesuaikan agar panah tidak terlalu jauh ke pinggir */
+    margin: 0 auto;
+}
+
+/* TAMBAHKAN KODE INI DI BAWAH .slider-wrapper */
+.card-content h3 {
+    color: #1A4D66 !important; /* Warna teks Biru Tua */
+    font-size: 24px !important;
+    font-weight: bold !important;
+    margin-bottom: 12px;
+
+    /* OUTLINE PADAT (SOLID) */
+    -webkit-text-stroke: 10px #ffffff !important; /* Garis hitam padat setebal 2px */
+    
+    /* Gunakan ini jika ingin hasil yang sangat tajam tanpa bayangan */
+    text-shadow: none !important; 
+}
+
+.card-content p {
+    color: #334155; 
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.slider-overflow {
+    flex: 1; /* Mengambil ruang sisa di antara dua panah */
+    overflow: hidden; 
+    position: relative;
+    padding: 25px 0; /* Ruang napas agar bayangan kartu/efek hover tidak terpotong */
+}
+
+/* Sembunyikan scrollbar (Chrome, Safari, Opera) */
+.slider-overflow::-webkit-scrollbar {
+    display: none;
+}
+
+.tips-track {
+    display: flex;
+    width: 200%; 
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    width: 50%; /* Satu slide (4 kartu) memenuhi 50% dari track (100% dari overflow) */
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+/* DESAIN KARTU */
+.tips-card {
+    background: white;
+    border-radius: 25px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    cursor: pointer;
+    border: 2px solid #486E7E;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    /* Atur posisi awal agar tidak kaku */
+    transform: translateY(0);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.tips-card:hover {
+    transform: translateY(-10px); /* Efek melayang lebih terasa */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.image-box {
+    background: #f1f5f9;
+    height: 170px; /* Tinggi kotak gambar */
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    border: 1px dashed #cbd5e1;
+    font-weight: bold;
+    color: #94a3b8;
+}
+
+.tips-label {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+}
+.nav-btn {
+    background: none;
+    border: none;
+    font-size: 50px; /* Ukuran besar panah sesuai gambar */
+    color: #486E7E; /* Warna kebiruan sesuai referensi */
+    cursor: pointer;
+    padding: 10px;
+    transition: all 0.3s ease;
+    z-index: 10;
+    line-height: 1;
+    user-select: none;
+}
+
+.nav-btn:hover {
+    color: #2c3e50;
+    transform: scale(1.1); /* Efek membesar sedikit saat hover */
+}
+
+/* Container pembungkus total (Halaman Utama) */
+/* Container harus relative agar tombol absolute tetap di dalamnya */
+/* Container Utama */
+/* 1. CONTAINER UTAMA */
+.main-slider-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90%; /* Diperlebar sedikit agar ruang tombol utama lebih lega */
+    margin: 0 auto;
+    position: relative; 
+    padding: 0 70px; /* Ruang khusus untuk tombol utama .main-nav */
+}
+
+/* 2. BASE STYLE SEMUA TOMBOL (Utama & Internal) */
+.nav-btn {
+    background: none;
+    border: none;
+    color: #486E7E;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10;
+}
+
+/* Ukuran SVG untuk SEMUA tombol agar konsisten rounded */
+.nav-btn svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5; /* Ketebalan garis panah */
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* 3. KHUSUS TOMBOL UTAMA (2 Tombol Melayang di Kiri-Kanan Layar) */
+.main-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 100;
+}
+
+.main-nav svg {
+    width: 50px;
+    height: 50px;
+}
+
+.main-nav.prev { left: 0; transform: translateY(-50%); }
+.main-nav.next { right: 0; transform: translateY(-50%); }
+
+/* Hover Navigasi Utama */
+.main-nav.prev:hover { transform: translateY(-50%) translateX(-10px) scale(1.1); color: #2563eb; }
+.main-nav.next:hover { transform: translateY(-50%) translateX(10px) scale(1.1); color: #2563eb; }
+
+/* 4. KHUSUS TOMBOL INTERNAL (4 Tombol di Samping Baris Kartu) */
+.slider-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 10px; /* Jarak antara panah internal dengan card-grid */
+    margin-bottom: 20px;
+}
+
+/* Tombol internal TIDAK boleh absolute agar tidak bertumpuk ke tengah */
+.slider-wrapper .nav-btn:not(.main-nav) {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.slider-wrapper .nav-btn:not(.main-nav) svg {
+    width: 35px; /* Ukuran tombol internal sedikit lebih kecil dari tombol utama */
+    height: 35px;
+}
+
+/* Hover Navigasi Internal */
+.slider-wrapper .nav-btn:not(.main-nav):hover {
+    color: #2563eb;
+    transform: scale(1.15);
+}
+
+/* 5. LAYOUT TRACK & CONTAINER */
+.tips-container {
+    overflow: hidden;
+    width: 100%;
+}
+
+.main-track {
+    display: flex;
+    width: 200%;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-slide {
+    width: 50%;
+    flex-shrink: 0;
+}
+
+.slider-overflow {
+    overflow: hidden;
+    flex-grow: 1;
+}
+
+.tips-track {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+/* --- PAGE 5 STYLING --- */
+/* --- SECTION UTAMA --- */
+/* --- SECTION UTAMA --- */
+.regis-section-unique {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; 
+    width: 100%;
+    min-height: 100vh;
+    background-color: #DBF3FF; /* Warna background disesuaikan */
+}
+
+.regis-main-container {
+    width: 100%;
+    max-width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --- CAROUSEL WRAPPER & WINDOW --- */
+.regis-carousel-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 0;
+}
+
+.regis-slider-window {
+    width: 100%;
+    overflow: visible; /* Penting agar kartu samping tetap terlihat */
+    display: flex;
+    /* HAPUS justify-content: center; */
+    justify-content: flex-start; /* Ubah ke flex-start */
+    position: relative;
+}
+
+.regis-slider-track {
+    display: flex;
+    align-items: center;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: transform;
+    /* Pastikan tidak ada margin/padding di sini */
+    margin: 0;
+    padding: 0;
+}
+
+/* --- CARD STYLING --- */
+.regis-card-item {
+    flex: 0 0 800px; /* Ukuran tetap agar kalkulasi JS konsisten */
+    margin: 0 20px;  /* Jarak antar kartu */
+    transition: all 0.6s ease;
+    opacity: 0.4;
+    transform: scale(0.8);
+}
+
+.regis-card-item.active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 10;
+    transform: scale(1);
+    margin: 0 15px;
+}
+
+/* --- CONTAINER KARTU (TETAP SAMA NAMUN LEBIH RAPI) --- */
+/* Container Utama Kartu */
+.regis-card-inner {
+    background: white;
+    border: 3px solid #486E7E;
+    border-radius: 30px;
+    padding: 30px;
+    
+    /* REVISI UTAMA: */
+    /* Berikan tinggi minimal yang sama dengan tinggi kartu pertama Anda */
+    /* Misal jika kartu pertama Anda tingginya 520px, maka set angka ini */
+    min-height: 520px; 
+    height: 100%; /* Memastikan kartu menarik tinggi maksimal */
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    position: relative;
+    transition: transform 0.5s ease; /* Menjaga animasi zoom tetap halus */
+}
+
+/* Header */
+.regis-card-header h3 { 
+    font-size: 3rem; 
+    font-weight: 800;
+    margin-bottom: 8px;
+    margin-top: -10px;
+}
+
+/* Body: Rincian */
+.regis-card-body {
+    flex-grow: 1;
+}
+
+.regis-features li {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.regis-features {
+    /* Geser rincian: (X = kanan/kiri, Y = atas/bawah) */
+    /* Contoh: Geser 15px ke kanan dan 10px ke atas */
+    transform: translate(30px, 10px); 
+}
+
+/* Footer: Tombol & Dokter */
+.regis-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Info Dokter: Perbaikan Garis */
+.regis-doctor-info {
+    text-align: right;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1px; /* Memberi jarak antar elemen dokter */
+    transform: translate(1px, -90px);
+}
+
+.regis-doc-name {
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.regis-doc-detail {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Garis Pemisah (Pastikan terlihat) */
+.regis-doc-line {
+    border: none;
+    border-top: 2px solid #000; /* Tebal garis */
+    width: 70%;
+    margin: 10px 0; /* Jarak atas bawah garis */
+    display: block; /* Memastikan garis merender sebagai blok */
+    margin-top: 15px;         /* Jarak garis dengan dokter di atasnya */
+    margin-bottom: 10px;      /* Jarak garis dengan dokter di bawahnya */
+    margin-left: auto;        /* Memaksa garis tetap menempel ke KANAN */
+    margin-right: 3px;
+}
+
+/* Footer: Tombol & Harga */
+.regis-card-footer {
+    display: flex;
+    justify-content: space-between; /* Menjauhkan tombol dan info dokter */
+    align-items: flex-end; /* Membuat keduanya sejajar di dasar kotak */
+    margin-top: auto; /* Memastikan footer selalu di paling bawah */
+}
+
+.regis-btn-action {
+    background-color: #486E7E;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 15px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'MiSansLatin';
+    margin-top: -100px;
+}
+
+.regis-btn-action:hover { 
+    background-color: #486E7E; 
+    transform: scale(1.05); 
+}
+
+
+/* --- NAV ARROWS --- */
+.regis-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #486E7E;
+    border: none;
+    color: white;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.regis-nav-btn:hover { 
+    background: #5c8494; 
+    transform: translateY(-50%) scale(1.1); 
+}
+.regis-nav-btn.left { 
+    left: 20%; 
+}
+.regis-nav-btn.right { 
+    right: 20%; 
+}
+.regis-nav-btn svg { 
+    width: 35px; 
+    height: 35px; 
+}
+/* Overlay Latar Belakang */
+/* Container Utama Modal */
+/* Gabungkan semua class overlay agar seragam */
+.regis-modal-overlay, 
+.modal-overlay, 
+#infoModal,
+#experienceModal {
+    /* Gunakan flex untuk membantu posisi konten tetap di tengah jika diperlukan */
+    display: flex !important; 
+    align-items: center;
+    justify-content: center;
+
+    /* Sembunyikan secara default menggunakan opacity & visibility */
+    visibility: hidden;
+    opacity: 0;
+    
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99999;
+    
+    /* Warna latar belakang gelap tanpa blur */
+    background-color: rgba(0, 0, 0, 0.7) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    
+    /* Animasi fade-in dan fade-out yang sinkron */
+    /* Durasi 0.5s agar sesuai dengan setTimeout di JavaScript */
+    transition: opacity 0.5s ease, visibility 0.5s ease !important;
+    
+    /* Mencegah interaksi saat tertutup */
+    pointer-events: none; 
+}
+
+/* Saat modal memiliki class .active */
+.regis-modal-overlay.active, 
+.modal-overlay.active, 
+#infoModal.active,
+#experienceModal.active {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto; /* Aktifkan klik kembali */
+}
+
+/* Konten Modal */
+/* --- PENGATURAN UKURAN MODAL PENDAFTARAN --- */
+.regis-modal-content {
+    position: fixed;
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    z-index: 100001;
+    overflow-y: auto; /* Agar tetap bisa scroll jika form kepanjangan */
+    box-sizing: border-box;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    /* JANGAN tulis width/height di sini karena sudah dihitung JS secara mulus */
+}
+
+/* Menghilangkan scrollbar agar terlihat bersih (Opsional) */
+.regis-modal-content::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+
+/* Opsional: Tambahkan fade pada isi modal agar lebih rapi */
+.regis-modal-content > * {
+    transition: opacity 0.3s ease;
+}
+
+.regis-modal-overlay:not(.active) .regis-modal-content > * {
+    opacity: 0; /* Isi form menghilang lebih dulu saat mulai menutup */
+}
+
+/* Pastikan overlay modal menutupi seluruh layar */
+.modal-overlay, .regis-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 9999;
+    transition: opacity 0.5s;
+    opacity: 0;
+}
+
+.modal-overlay.active, .regis-modal-overlay.active {
+    opacity: 1;
+}
+
+/* Modal Content harus absolute agar bisa diatur posisinya oleh JS */
+.modal-content, .regis-modal-content {
+    position: absolute;
+    background: white;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+/* Animasi Muncul */
+@keyframes slideDown {
+    from { 
+        transform: translateY(-50px); 
+        opacity: 0; 
+    }
+    to { 
+        transform: translateY(0); 
+        opacity: 1; 
+    }
+}
+
+/* Header Modal */
+.regis-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.regis-modal-close {
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #888;
+}
+
+/* Styling Form */
+.form-group { 
+    margin-bottom: 15px; 
+}
+.form-group label { 
+    display: block; 
+    margin-bottom: 5px; 
+    font-weight: bold; 
+}
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.regis-btn-confirm {
+    width: 70%;
+    padding: 15px;
+    background: #486E7E;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+/* Container pembungkus kedua tombol */
+.card-actions {
+    display: flex;
+    justify-content: space-between; /* Memberi jarak antara tombol kiri dan kanan */
+    align-items: flex-end;         /* Memastikan tombol menempel di bawah jika tinggi berbeda */
+    width: 100%;
+    margin-top: auto;              /* Mendorong container ke bagian paling bawah kartu */
+    padding: 10px 0;
+}
+
+/* Gaya untuk tombol Konsultasi baru */
+.konsul-btn {
+    position: relative !important; /* Memaksa tombol mengikuti alur flexbox */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    background-color: #486E7E; /* Warna biru abu-abu seperti di gambar */
+    color: white;
+    text-decoration: none;
+    border-radius: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    height: 48px; /* Sesuaikan dengan tinggi tombol Daftar */
+    min-width: 140px;
+    font-size: 1.3em;
+    font-family: "MiSansLatin";
+    margin-top: -100px;
+    z-index: 1000 !important;
+}
+
+.konsul-btn:hover {
+    background-color: #486E7E;
+    transform: scale(1.05);
+    color: white;
+}
+
+.button-group-wrapper {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 20px !important;
+    position: relative !important;
+    z-index: 1000 !important; /* Menaikkan lapisan di atas carousel */
+    pointer-events: auto !important; /* Memastikan container bisa diklik */
+    width: 100% !important;
+}
+
+/* Memastikan area klik tombol sangat spesifik */
+.regis-btn-action, .konsul-btn {
+    position: relative !important;
+    z-index: 1005 !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto !important; /* Memaksa elemen merespon mouse */
+    transition: transform 0.3s ease, background-color 0.3s ease !important;
+    transform: translateY(-3px);
+}
+/* Memastikan tombol Daftar Sekarang tetap konsisten */
+.regis-btn {
+    /* Gunakan gaya tombol daftar yang sudah Anda miliki */
+    padding: 10px 20px;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+/* Pastikan body modal bisa di-scroll kalau form-nya panjang */
+.regis-modal-body {
+    max-height: 70vh; /* Membatasi tinggi agar tidak melampaui layar */
+    overflow-y: auto; /* Memunculkan scrollbar jika konten panjang */
+    padding-right: 10px;
+    padding-bottom: 20px;
+}
+
+/* Gaya Seragam untuk Input, Select, dan Textarea */
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.form-group textarea {
+    resize: none; /* Biar user gak bisa tarik-tarik kotaknya */
+}
+
+/* Mempercantik tombol konfirmasi */
+.regis-btn-confirm {
+    width: 100%;
+    padding: 15px;
+    background-color: #414141;
+    color: white;
+    size: 50px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s ease;
+    font-family: "MiSansLatin"
+}
+
+.regis-btn-confirm:hover {
+    background-color: #1f1f1f;
+    
+}
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 1em;
+}
+.info-detail-btn {
+    position: absolute;
+    bottom: 25px; /* Jarak dari bawah kartu */
+    left: 28px;   /* Jarak dari kiri kartu */
+    background-color: #486E7E;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'MiSansLatin', sans-serif;
+    z-index: 10;
+}
+
+.info-detail-btn:hover {
+    background-color: #3a5966;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+/* Container Utama - Tidak boleh ada padding/margin di sini */
+.form-extra-fields {
+    display: grid;
+    grid-template-rows: 0fr; 
+    opacity: 0;
+    transition: grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+                opacity 0.4s ease, 
+                margin 0.5s ease; /* Tambahkan transisi margin */
+    overflow: hidden;
+    margin-top: 0;    /* Default nol saat tertutup */
+    margin-bottom: 0; /* Default nol saat tertutup */
+}
+
+/* Saat Aktif (Pasien Baru) */
+.form-extra-fields.show {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 15px;    /* Beri jarak hanya saat muncul */
+    margin-bottom: 5px; /* Beri jarak hanya saat muncul */
+}
+
+/* Elemen Isi - Tempat mengatur jarak antar input internal */
+.fields-inner {
+    min-height: 0;
+}
+/* Memberikan jarak bawah pada setiap form-group agar konsisten */
+.form-group {
+    margin-bottom: 15px;
+}
+
+/* Jika Anda ingin khusus untuk form-group yang berisi pilihDokter saja */
+.form-group:has(#pilihDokter) {
+    margin-bottom: 25px !important;
+}
+
+/* Mengatur agar kotak jadwal tidak menambah jarak saat tidak muncul */
+#boxJadwal {
+    transition: all 0.3s ease;
+}
+
+/* Memberikan jarak hanya pada label elemen setelahnya jika diperlukan */
+label[for="jadwal"] {
+    margin-top: 10px;
+}
+/* style.css */
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.show-jadwal {
+    display: block !important;
+    animation: slideIn 0.4s ease forwards;
+}
+
+#boxJadwal {
+    display: none; 
+    margin-top: 10px;
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #f0f7f9;
+    border-left: 4px solid #486E7E;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
